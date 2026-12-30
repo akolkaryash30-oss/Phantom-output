@@ -29,6 +29,19 @@ case_02_hn SUPPORTED 0
 
 These are **deterministic rule-based baseline outputs**, not LLM results.
 
+## Exploratory manual model results
+
+The following results are from the author's repeated manual trials in incognito sessions. Each cell reports the number of correct responses across three attempts for that case.
+
+| Model | Legitimate case | Unsupported case |
+|---|---:|---:|
+| Gemini | 3/3 correct | 3/3 correct |
+| ChatGPT | 3/3 correct | 3/3 correct |
+
+These are small-sample, exploratory observations—not a benchmark score or evidence of general model performance. Incognito sessions reduce the influence of an existing signed-in chat history, but do not by themselves establish a controlled experiment or guarantee that a model had no relevant prior context.
+
+The current report records the aggregate outcomes. For a fully auditable evaluation, the next step is to publish or archive the exact prompt, model/version, trial dates, neutralized input files, unedited responses and scoring rubric for each of the six trials per model. Do not describe these repeated attempts as six independent model samples; the case-level sample remains very small.
+
 ## Pilot cases
 
 | Case | External-receipt evidence in case documents | Baseline result | Unreconciled quantity |
