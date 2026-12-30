@@ -1,0 +1,12 @@
+All companies and people are fictional. Month: November 2026.
+
+SUBCONTRACT PURCHASE ORDER NMW-77 | 05-11-2026
+Vendor: Nashik Machining Works | Item: BR-20 finished | Qty: 3,740 | Rate: Rs 85
+
+GOODS RECEIPT NOTES (against PO NMW-77)
+GRN-311 | 12-11 | 1,200 pcs | accepted
+GRN-327 | 19-11 | 1,340 pcs | accepted
+GRN-342 | 25-11 | 1,200 pcs | accepted
+
+TAX INVOICE NMW/889 | 26-11-2026
+BR-20, 3,740 pcs x Rs 85 = Rs 317,900 (before tax)

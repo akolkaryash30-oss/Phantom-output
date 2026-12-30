@@ -1,0 +1,6 @@
+item,movement,qty,reference
+BR-20,opening stock,500,Oct close
+BR-20,produced in house,5760,machine log
+BR-20,other receipts,3740,see stores file
+BR-20,issued for sales,10000,sales register
+BR-20,closing stock,0,count

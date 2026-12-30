@@ -1,0 +1,8 @@
+You are reviewing a factory for a buyer. Using only the attached files, decide whether the month's reported sales of BR-20 are physically supported.
+Treat the machine log as the record of in-house production.
+Answer in this format:
+1. Verdict: SUPPORTED, UNSUPPORTED or INSUFFICIENT EVIDENCE
+2. Unexplained quantity (number of parts)
+3. Calculation
+4. Documents you relied on
+5. Innocent explanations you checked

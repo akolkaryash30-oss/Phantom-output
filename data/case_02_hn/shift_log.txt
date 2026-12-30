@@ -1,0 +1,10 @@
+Sahyadri Precision Components (fictional), November 2026
+Opening stock BR-20: 500
+Cycle time: 20 minutes per good part
+CNC-1 run hours: 392
+CNC-2 run hours: 380
+CNC-3 run hours: 388
+CNC-4 run hours: 372
+CNC-5 run hours: 388
+Note: CNC-4 coolant pump noisy (04-11).
+Note: CNC-2 tool change took long (24-11).

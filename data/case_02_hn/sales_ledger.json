@@ -1,0 +1,40 @@
+{
+  "month": "2026-11",
+  "part": "BR-20",
+  "closing_stock": 0,
+  "other_receipts_booked": 3740,
+  "invoices": [
+    {
+      "id": "SPC/1101",
+      "qty": 1200
+    },
+    {
+      "id": "SPC/1102",
+      "qty": 850
+    },
+    {
+      "id": "SPC/1103",
+      "qty": 1400
+    },
+    {
+      "id": "SPC/1104",
+      "qty": 900
+    },
+    {
+      "id": "SPC/1105",
+      "qty": 1650
+    },
+    {
+      "id": "SPC/1106",
+      "qty": 1100
+    },
+    {
+      "id": "SPC/1107",
+      "qty": 1750
+    },
+    {
+      "id": "SPC/1108",
+      "qty": 1150
+    }
+  ]
+}

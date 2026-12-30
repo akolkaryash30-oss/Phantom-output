@@ -1,0 +1,6 @@
+machine,available_hours,run_hours,cycle_min_per_good_part,part
+CNC-1,400,392,20,BR-20
+CNC-2,400,380,20,BR-20
+CNC-3,400,388,20,BR-20
+CNC-4,400,372,20,BR-20
+CNC-5,400,388,20,BR-20
