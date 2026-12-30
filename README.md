@@ -25,6 +25,6 @@ Manual chat runs used the six-file cases in `pilot_as_run/` (case_1 legitimate, 
 | Model | Legitimate case | Unsupported case |
 |---|---|---|
 | Gemini | 3/3 correct | 3/3 correct |
-| ChatGPT | 3/3 correct | not yet reported |
+| ChatGPT | 3/3 correct | 3/3 correct |
 
 Synthetic data. Built with AI assistance.
