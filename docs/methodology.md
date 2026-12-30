@@ -63,6 +63,19 @@ The labelled directory names are not model inputs. A blind trial should:
 
 The current repository contains labelled cases and therefore is a development repository, not a blind test release. A future benchmark should keep labels in a separate evaluator-only file or private split and validate that no metadata, filenames, document text or prompt artifacts reveal the target.
 
+## Exploratory manual model observations
+
+The author reports three manual attempts per model and case, conducted in incognito sessions. The aggregate outcomes recorded in the README are:
+
+| Model | Legitimate case | Unsupported case |
+|---|---:|---:|
+| Gemini | 3/3 correct | 3/3 correct |
+| ChatGPT | 3/3 correct | 3/3 correct |
+
+These results are reported as author-conducted exploratory observations. Incognito mode is a useful precaution against relying on an existing signed-in conversation history, but it is not sufficient on its own to establish experimental control, model independence or absence of all contextual leakage.
+
+The raw trial transcripts, exact model/version identifiers, prompt text, dates and per-trial scoring records are not yet included in this repository. Until those records are added, readers should treat the table as a transparently reported preliminary result rather than an independently auditable benchmark evaluation. The number of attempts is small and does not support a general performance claim.
+
 ## Current evidence
 
 The regression tests check only the two deterministic expected outputs. They do not establish LLM accuracy, robustness, inter-rater agreement or generalization.
