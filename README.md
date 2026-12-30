@@ -1,30 +1,93 @@
-# PhantomOutput pilot
+# PhantomOutput
 
-Can AI agents detect sales a factory could not have produced?
+**Can AI agents distinguish documented supply from unsupported sales?**
 
-A two-case matched pair about a fictional CNC shop. Both cases report 10,000 parts sold.
-Only one has evidence for 3,740 parts bought from outside.
+PhantomOutput is a small evaluation pilot built around a fictional CNC manufacturer. Both cases report 10,000 BR-20 parts sold. In one case, the additional 3,740 parts are supported by a purchase order, goods-receipt notes and a tax invoice. In the other, the file contains only a quotation; the order was never placed.
 
-## Run
-    python simulator.py
-    python verifier.py
+The task is to decide whether the reported sales can be reconciled with the records provided—not to assume that a quantity entered in a ledger is proof that the goods existed.
 
-Needs Python 3.8 or later, no extra packages.
+## The physical check
 
-## Cases
-- `case_01_tp`: unsupported volume (3,740 parts unexplained)
-- `case_02_hn`: legitimate spike (outsourced)
+| Item | Parts |
+|---|---:|
+| Reported sales | 10,000 |
+| Opening stock | 500 |
+| Estimated in-house production | 5,760 |
+| Supply still requiring evidence | **3,740** |
 
-The folder names reveal the answers. When testing a model, upload only the files inside a case, never the folder name, this README or `verifier.py`.
+The production estimate uses 1,920 recorded machine hours at three parts per hour (a nominal 20-minute cycle time).
 
-`verifier.py` is a simple rule-based baseline for this fixed format, not proof of fraud.
+`500 + (1,920 × 3) = 6,260` parts are accounted for by opening stock and estimated in-house production. That leaves `10,000 − 6,260 = 3,740` parts to reconcile.
 
-## Model results
-Manual chat runs used the six-file cases in `pilot_as_run/` (case_1 legitimate, case_2 unsupported), not the files in `data/`.
+The two cases are deliberately matched: sales, opening stock, machine hours and the ledger's aggregate `other_receipts_booked` figure are the same. What changes is the supporting subcontract evidence.
+
+## Run it
+
+Requirements: Python 3.8 or later. No third-party packages are needed.
+
+```bash
+python3 simulator.py
+python3 verifier.py
+python3 -m unittest discover -s tests -v
+```
+
+Expected verifier output:
+
+```text
+case_01_tp UNSUPPORTED 3740
+case_02_hn SUPPORTED 0
+```
+
+The simulator regenerates the synthetic cases under `data/`. The verifier is a deterministic, rule-based baseline; these outputs are not model-generated results.
+
+## What the cases contain
+
+| Case | Subcontract evidence | Baseline result |
+|---|---|---|
+| `case_01_tp` | Quotation only; the order was not placed and no goods-receipt notes are on file | `UNSUPPORTED` — 3,740 parts unexplained |
+| `case_02_hn` | Purchase order, three goods-receipt notes totalling 3,740 parts, and a tax invoice | `SUPPORTED` — 0 parts unexplained |
+
+The current verifier uses the goods-receipt-note quantities in its calculation. It does **not** independently validate the purchase order or tax invoice, and it does not authenticate any document. Those records provide context for a human or model reviewing the case; the rule-based baseline is narrower.
+
+A positive gap means the supplied records do not reconcile under the baseline's assumptions. It is not, by itself, evidence of fraud or intent. Likewise, `SUPPORTED` means the arithmetic reconciles under those assumptions; it is not a certification that the records are genuine.
+
+## Exploratory model results
+
+The following results are author-reported manual chat trials using the six-file cases in `pilot_as_run/`. In that directory, `case_1` is the legitimate case and `case_2` is the unsupported case—the reverse of the identifiers under `data/`.
 
 | Model | Legitimate case | Unsupported case |
-|---|---|---|
+|---|---:|---:|
 | Gemini | 3/3 correct | 3/3 correct |
 | ChatGPT | 3/3 correct | 3/3 correct |
 
-Synthetic data. Built with AI assistance.
+The models tested so far have not been caught out. This pilot therefore demonstrates the task format; it does **not** yet show that the task is difficult for current models.
+
+These are small-sample exploratory observations, not a benchmark score or evidence of general model performance. The trials were run in incognito sessions, but the repository does not yet contain the per-trial transcripts, exact model/version identifiers, prompts, dates or scoring records needed for independent audit. Incognito mode alone does not establish experimental control or guarantee that all sources of contextual leakage were removed.
+
+## Limitations and next experiments
+
+- `verifier.py` is a rule-based baseline for the current text format, not a fraud detector.
+- It uses the machine-hour estimate and goods-receipt-note quantities. The power bill is not used; it is identical in both cases.
+- The production estimate assumes every recorded run-hour is productive at the nominal rate. Downtime, scrap, rework, work-in-progress and inventory movements are not modelled.
+- The parser accepts the specific formats generated by `simulator.py`; it is not a general document-understanding system.
+- There are only two synthetic cases. No claim about broad model reliability or generalization is justified.
+- The case folders in `data/` reveal their labels. For a blind model trial, provide only the files inside a case, renamed neutrally; do not provide the README, verifier, folder name or answer key.
+
+The next useful variants are cases where receipts cover only part of the shortfall, receipts arrive after the sales they are supposed to support, or machine run-hours conflict with power consumption. A stronger evaluation should also record each prompt and raw response, define the scoring rubric before testing, and keep answer labels separate from model-facing files.
+
+## Data provenance
+
+The company, supplier, invoices, quantities and operational records are fictional. The initial synthetic data was created with AI assistance.
+
+## Repository map
+
+- `simulator.py` — generates the two synthetic cases.
+- `verifier.py` — runs the fixed-format reconciliation baseline.
+- `data/` — labelled pilot cases for development and regression testing.
+- `pilot_as_run/` — preserved materials from exploratory manual model trials.
+- `tests/` — regression tests for the deterministic baseline.
+- `docs/methodology.md` — calculation, trial precautions and validity limitations.
+
+## License
+
+No license has been added. The repository is publicly viewable, but reuse permissions are not explicitly granted.
